@@ -9,9 +9,18 @@ import { Layout } from "./pages/Layout";
 import { Home } from "./pages/Home";
 import { Single } from "./pages/Single";
 import { Demo } from "./pages/Demo";
+import Characters from "./pages/Characters.jsx";
+import PeopleDetails from "./pages/PeopleDetails.jsx";
+import Planets from "./pages/Planets.jsx";
+import PlanetsDetail from "./pages/PlanetsDetail.jsx";
+import Vehicles from "./pages/Vehicles.jsx";
+import VehiclesDetail from "./pages/VehiclesDetail.jsx";
 
+
+// Create a router instance using createBrowserRouter and define routes using createRoutesFromElements.
 export const router = createBrowserRouter(
     createRoutesFromElements(
+    <>
     // CreateRoutesFromElements function allows you to build route elements declaratively.
     // Create your routes here, if you want to keep the Navbar and Footer in all views, add your new routes inside the containing Route.
     // Root, on the contrary, create a sister Route, if you have doubts, try it!
@@ -20,11 +29,27 @@ export const router = createBrowserRouter(
 
       // Root Route: All navigation will start from here.
       <Route path="/" element={<Layout />} errorElement={<h1>Not found!</h1>} >
+       
 
         {/* Nested Routes: Defines sub-routes within the BaseHome component. */}
-        <Route path= "/" element={<Home />} />
+        {/* <Route path= "/" element={<Home />} /> */}
         <Route path="/single/:theId" element={ <Single />} />  {/* Dynamic route for single items */}
         <Route path="/demo" element={<Demo />} />
+        
+        <Route path="/characters" element={<Characters />} />
+        <Route path="/planets" element={<Planets />} />
+        <Route path="/vehicles" element={<Vehicles />} />
+
+        
+
+       
       </Route>
+      <Route path="/people-detail" element={<PeopleDetails />} />
+      <Route path="/planets-detail" element={<PlanetsDetail />} />
+      <Route path="/vehicles-detail" element={<VehiclesDetail />} />
+
+
+      
+    </> 
     )
 );
